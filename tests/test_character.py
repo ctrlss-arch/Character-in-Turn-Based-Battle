@@ -1,5 +1,5 @@
-from hypothesis import given, settings, Verbosity, strategies as st
-from src import Character
+from hypothesis import given, strategies as st
+from src.character import Character
 
 @given(st.integers(min_value=0), st.integers(min_value=0), st.integers(min_value=0))
 def test_can_attack(HP_a, MP_a, HP_t):
