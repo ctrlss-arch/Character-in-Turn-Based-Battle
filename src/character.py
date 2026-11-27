@@ -13,6 +13,9 @@ class Character:
     def is_alive(self) -> bool:
         return self.curHP > 0
 
+    def is_full_HP(self) -> bool:
+        return self.curHP == self.HP
+
     def can_attack(self, target: Character) -> bool:
         return self.is_alive() and self.curMP > 0 and target.is_alive()
 
@@ -30,7 +33,11 @@ class Character:
         return self.is_alive() and target.is_alive() and self.curMP > 0
 
     def heal(self, target: Character) -> None:
-        pass
+        self.curMP -= 1
+        target.take_heal(self.HEAL)
 
     def take_heal(self, amount: int) -> None:
-        pass
+        self.curHP += amount
+        if self.curHP > self.HP :
+            self.curHP = self.HP
+
