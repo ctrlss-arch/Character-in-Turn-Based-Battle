@@ -10,8 +10,22 @@ def test_can_attack(HP_a, MP_a, HP_t):
     else:
         assert attacker.can_attack(target) == False
     
-def test_attack():
-    pass
+@given(st.integers(min_value=0), st.integers(min_value=1, max_value=10), st.integers(min_value=1))
+def test_attack(ATK_a, MP_a, HP_t):
+    attacker = Character(1, MP_a, ATK_a, 0)
+    target = Character(HP_t, 0, 0, 0)
+
+    attacker.attack(target)
+
+    assert attacker.curMP == MP_a - 1
+    if ATK_a >= HP_t :
+        assert target.curHP == 0 and not target.is_alive()
+    else :
+        assert target.curHP == HP_t - ATK_a and target.is_alive()
+
+    while attacker.can_attack(target):
+        attacker.attack(target)
+    assert not target.is_alive() or attacker.curMP <= 0
 
 def test_can_heal():
     pass
