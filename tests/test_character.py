@@ -27,8 +27,14 @@ def test_attack(ATK_a, MP_a, HP_t):
         attacker.attack(target)
     assert not target.is_alive() or attacker.curMP <= 0
 
-def test_can_heal():
-    pass
+@given(st.integers(min_value=0), st.integers(min_value=0), st.integers(min_value=0))
+def test_can_heal(HP_h, MP_h, HP_t):
+    healer = Character(HP_h, MP_h, 0, 0)
+    target = Character(HP_t, 0, 0, 0)
+    if HP_h > 0 and MP_h > 0 and HP_t > 0 :
+        assert healer.can_heal(target)
+    else :
+        assert not healer.can_heal(target)
 
 def test_heal():
     pass
