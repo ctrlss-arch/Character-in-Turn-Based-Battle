@@ -17,10 +17,14 @@ class Character:
         return self.is_alive() and self.curMP > 0 and target.is_alive()
 
     def attack(self, target: Character) -> None:
-        pass
+        self.curMP -= 1
+        target.take_damage(self.ATK)
 
     def take_damage(self, amount: int) -> None:
-        pass
+        if amount > self.curHP :
+            self.curHP = 0
+        else :
+            self.curHP -= amount
 
     def can_heal(self, target: Character) -> bool:
         pass
