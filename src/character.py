@@ -27,7 +27,7 @@ class Character:
             self.curHP -= amount
 
     def can_heal(self, target: Character) -> bool:
-        pass
+        return self.is_alive() and target.is_alive() and self.curMP > 0
 
     def heal(self, target: Character) -> None:
         pass
